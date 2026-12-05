@@ -5,27 +5,27 @@
 // they can pass over one another.
 //
 // Variants (right wheel): 0 = a light drop, 1 = a steady drop,
-// 2 = a heavy barrage (more bombs, falling faster).
+// 2 = a heavy barrage (more bombs, falling faster), which it starts on.
 // Right wheel press: start the drop again.
 //
 // Module contract: see web.js. init(v) / draw(h) / remove(), with this
 // module's own knob1 (brightness) and knob2 (variants) listeners.
 
 (function() {
-  const MAX = 60;
-  const COUNT = new Uint8Array([30, 45, 60]);
+  const MAX = 35;
+  const COUNT = new Uint8Array([20, 27, 35]);
   const SPEED = new Float32Array([0.8, 1, 1.3]);
   // Direction of fall: 50 degrees from straight down, toward the left.
   const DX = -0.766, DY = 0.643;
   // Sprite: one bomb drawn once at the fall angle, then stamped for every
   // bomb each frame. SW x SH pixels, centred on the bomb's middle.
-  const SW = 26, SH = 24, HX = SW / 2, HY = SH / 2;
+  const SW = 52, SH = 48, HX = SW / 2, HY = SH / 2;
   // Bomb length in pixels is 20 * K
-  const K = 1.15;
+  const K = 2.3;
   // Bombs enter along the top edge or down the right edge. A start x across
   // 0..SPAN (at y = -HY) covers both, because the bombs drift left as they fall.
   const SPAN = 480 + Math.round((320 + SH) * -DX / DY);
-  let variant = 0, n = 30, sp = 1, img = null;
+  let variant = 0, n = 15, sp = 1, img = null;
   let brightnessStep = 20, lastKnob = 0;
   const bx = new Float32Array(MAX);
   const by = new Float32Array(MAX);
@@ -44,11 +44,16 @@
       }
       return o;
     }
-    // Oval body, rounded at both ends
+    // Cylinder body: straight sides, a rounded nose and a slightly rounded back
     const body = [];
-    for (let k = 0; k < 20; k++) {
-      const t = k * Math.PI / 10;
-      body.push(3 + 7 * Math.cos(t), 3.4 * Math.sin(t));
+    let k, t;
+    for (k = 0; k <= 8; k++) {
+      t = k * Math.PI / 8 - Math.PI / 2;
+      body.push(6 + 4 * Math.cos(t), 3.1 * Math.sin(t));
+    }
+    for (k = 0; k <= 8; k++) {
+      t = k * Math.PI / 8 + Math.PI / 2;
+      body.push(-2.5 + 1.5 * Math.cos(t), 3.1 * Math.sin(t));
     }
     g.setColor(2)
       .fillPoly(pts(body))
@@ -61,6 +66,10 @@
     g.setColor(1).setPixel(b[0], b[1]);
     img = g.asImage("object");
     img.transparent = 0;
+    // Draw the image's own colors 0-3 as they are. Without a palette a 2bpp
+    // image is shaded between the background and the current foreground
+    // color, which goes wrong when the menu has left that color at 0.
+    img.palette = new Uint16Array([0, 1, 2, 3]);
   }
 
   // Put bomb i back in at the top / right edge with a new speed
@@ -111,7 +120,8 @@
     id: "BOMBS",
     init: function(v) {
       makeSprite();
-      setup(v);
+      // Always start on the heavy barrage
+      setup((v + 2) % 3);
       Pip.on("knob1", onKnob1);
       Pip.on("knob2", onKnob2);
     },

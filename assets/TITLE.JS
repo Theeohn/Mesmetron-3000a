@@ -9,25 +9,26 @@
   // To add your own screensaver:
   //   1. Copy an existing module file (e.g. web.js) as a template, following
   //      its { init(variant), draw(h) } shape.
-  //   2. Add one line below: { name: "YOUR NAME", file: "YOURFILE.JS" }.
-  //      Order doesn't matter - insert it anywhere in the list.
+  //   2. Add one line below: { name: "YOUR NAME", file: "YOURFILE.JS" },
+  //      keeping the list in alphabetical order.
   //   3. That's it. app.js will load "YOURFILE.JS" automatically once your
   //      entry is selected - nothing in app.js needs to change.
   // If the file named here doesn't actually exist on disk, app.js catches
   // that when you select it - it shows Pip's standard error box instead of
   // crashing, and drops you back at this menu so you can try something else.
+  // Kept in alphabetical order
   const ITEMS = [
+    { name: "BOMBS", file: "bombs.js" },
     { name: "BOUNCER", file: "bouncer.js" },
-    { name: "FIREWORKS", file: "fireworks.js" },
     { name: "BURST", file: "burst.js" },
+    { name: "FIREWORKS", file: "fireworks.js" },
     { name: "MATRIX", file: "matrix.js" },
     { name: "RIBBON", file: "ribbon.js" },
-    { name: "SPIRAL", file: "spiral.js" },
     { name: "SHAPES", file: "shapes.js" },
+    { name: "SPIRAL", file: "spiral.js" },
     { name: "VORTEX", file: "vortex.js" },
     { name: "WARP", file: "warp.js" },
-    { name: "WEB", file: "web.js" },
-    { name: "BOMBS", file: "bombs.js" }
+    { name: "WEB", file: "web.js" }
   ];
   const BX1 = 90, BY1 = 138, BX2 = 390, BY2 = 280;
   const ROWY0 = 163, ROWH = 30;
