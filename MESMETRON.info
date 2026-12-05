@@ -1,7 +1,7 @@
 {
   "id": "MESMETRON",
   "name": "Mesmetron",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "files": "HOLO/MESMETRON/APP.JS",
   "src": "HOLO/MESMETRON/APP.JS",
   "icon": "APPINFO/HOLO.IMG"
