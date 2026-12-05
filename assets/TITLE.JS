@@ -26,7 +26,8 @@
     { name: "SHAPES", file: "shapes.js" },
     { name: "VORTEX", file: "vortex.js" },
     { name: "WARP", file: "warp.js" },
-    { name: "WEB", file: "web.js" }
+    { name: "WEB", file: "web.js" },
+    { name: "BOMBS", file: "bombs.js" }
   ];
   const BX1 = 90, BY1 = 138, BX2 = 390, BY2 = 280;
   const ROWY0 = 163, ROWH = 30;
